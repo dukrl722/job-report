@@ -1,0 +1,36 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+        - bin
+        - bin/job-filter
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: true
+    disallowedFunctionCalls:
+        -
+            function:
+                - 'dd()'
+                - 'dump()'
+                - 'var_dump()'
+                - 'print_r()'
+                - 'var_export()'
+                - 'debug_zval_dump()'
+            message: 'debug functions must not be committed'
+        -
+            function: 'parse_url()'
+            message: 'use the native URI extension (Uri\Rfc3986\Uri / Uri\WhatWg\Url)'
+    disallowedSuperglobals:
+        -
+            superglobal:
+                - '$_GET'
+                - '$_POST'
+                - '$_REQUEST'
+                - '$_COOKIE'
+                - '$_SERVER'
+                - '$_FILES'
+                - '$_SESSION'
+                - '$GLOBALS'
+            message: 'superglobals only at the edge; use PSR-7'
+            allowIn:
+                - src/Interface/*

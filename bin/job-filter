@@ -1,0 +1,33 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types = 1);
+
+use JobFilter\Application\Ranking\RankTechnologies;
+use JobFilter\Domain\Technology\CatalogTechnologyExtractor;
+use JobFilter\Infrastructure\Dataset\XlsxJobDescriptionSourceFactory;
+use JobFilter\Infrastructure\Technology\CatalogLoadFailed;
+use JobFilter\Infrastructure\Technology\JsonTechnologyCatalogLoader;
+use JobFilter\Interface\Cli\RankTechnologiesCommand;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+try {
+    $catalog = new JsonTechnologyCatalogLoader()->load(__DIR__ . '/../reference.json');
+} catch (CatalogLoadFailed $exception) {
+    fwrite(STDERR, $exception->getMessage() . "\n");
+
+    exit(1);
+}
+
+$command = new RankTechnologiesCommand(
+    new RankTechnologies(new CatalogTechnologyExtractor($catalog)),
+    new XlsxJobDescriptionSourceFactory()->fromPath(...),
+);
+
+$result = $command->run(isset($argv) ? array_values(array_slice($argv, 1)) : []);
+
+fwrite(STDOUT, $result->output);
+fwrite(STDERR, $result->errors);
+
+exit($result->exitCode);

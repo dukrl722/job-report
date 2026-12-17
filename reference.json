@@ -1,0 +1,857 @@
+[
+  {
+    "name": "JavaScript",
+    "type": "language",
+    "variants": [
+      "JS",
+      "ECMAScript",
+      "ES6",
+      "ES2015+",
+      "Vanilla JS"
+    ]
+  },
+  {
+    "name": "Python",
+    "type": "language",
+    "variants": [
+      "Py",
+      "Python3",
+      "Python 3",
+      "CPython"
+    ],
+    "ambiguous": [
+      "Py"
+    ]
+  },
+  {
+    "name": "TypeScript",
+    "type": "language",
+    "variants": [
+      "TS"
+    ],
+    "ambiguous": [
+      "TS"
+    ]
+  },
+  {
+    "name": "Java",
+    "type": "language",
+    "variants": [
+      "Java SE",
+      "Java EE",
+      "Jakarta EE",
+      "JDK"
+    ]
+  },
+  {
+    "name": "C#",
+    "type": "language",
+    "variants": [
+      "CSharp",
+      "C Sharp",
+      "C-Sharp",
+      "CS"
+    ],
+    "ambiguous": [
+      "CS"
+    ]
+  },
+  {
+    "name": "C++",
+    "type": "language",
+    "variants": [
+      "CPP",
+      "CPlusPlus",
+      "C plus plus",
+      "CXX"
+    ]
+  },
+  {
+    "name": "C",
+    "type": "language",
+    "variants": [
+      "ANSI C",
+      "C99",
+      "C11",
+      "C17"
+    ]
+  },
+  {
+    "name": "Go",
+    "type": "language",
+    "variants": [
+      "Golang",
+      "Go lang"
+    ],
+    "ambiguous": [
+      "Go"
+    ]
+  },
+  {
+    "name": "Rust",
+    "type": "language",
+    "variants": [
+      "RS",
+      "Rustlang"
+    ],
+    "ambiguous": [
+      "Rust",
+      "RS"
+    ]
+  },
+  {
+    "name": "PHP",
+    "type": "language",
+    "variants": [
+      "PHP7",
+      "PHP8"
+    ]
+  },
+  {
+    "name": "SQL",
+    "type": "language",
+    "variants": [
+      "T-SQL",
+      "PL/SQL"
+    ]
+  },
+  {
+    "name": "Bash/Shell",
+    "type": "language",
+    "variants": [
+      "Bash",
+      "Shell",
+      "Shell Script",
+      "sh",
+      "zsh",
+      "Bash script"
+    ],
+    "ambiguous": [
+      "Shell",
+      "sh"
+    ]
+  },
+  {
+    "name": "Kotlin",
+    "type": "language",
+    "variants": [
+      "KT",
+      "Kotlin/JVM"
+    ],
+    "ambiguous": [
+      "KT"
+    ]
+  },
+  {
+    "name": "Swift",
+    "type": "language",
+    "variants": [
+      "Swift 5",
+      "Apple Swift"
+    ],
+    "ambiguous": [
+      "Swift"
+    ]
+  },
+  {
+    "name": "Ruby",
+    "type": "language",
+    "variants": [
+      "RB"
+    ],
+    "ambiguous": [
+      "Ruby",
+      "RB"
+    ]
+  },
+  {
+    "name": "Dart",
+    "type": "language",
+    "variants": [
+      "Dartlang"
+    ],
+    "ambiguous": [
+      "Dart"
+    ]
+  },
+  {
+    "name": "R",
+    "type": "language",
+    "variants": [
+      "R lang",
+      "Rlang",
+      "GNU R"
+    ]
+  },
+  {
+    "name": "PowerShell",
+    "type": "language",
+    "variants": [
+      "pwsh",
+      "PS",
+      "PS1",
+      "Posh"
+    ],
+    "ambiguous": [
+      "PS"
+    ]
+  },
+  {
+    "name": "Lua",
+    "type": "language",
+    "variants": [
+      "Luau"
+    ],
+    "excludes": [
+      "Lua de Mel"
+    ],
+    "ambiguous": [
+      "Lua"
+    ]
+  },
+  {
+    "name": "Scala",
+    "type": "language",
+    "variants": [
+      "Scala 3"
+    ]
+  },
+  {
+    "name": "Objective-C",
+    "type": "language",
+    "variants": [
+      "ObjC",
+      "Obj-C",
+      "Objective C"
+    ]
+  },
+  {
+    "name": "Visual Basic",
+    "type": "language",
+    "variants": [
+      "VB",
+      "VB.NET",
+      "VBA",
+      "VB6"
+    ]
+  },
+  {
+    "name": "MATLAB",
+    "type": "language",
+    "variants": [
+      "Matlab"
+    ]
+  },
+  {
+    "name": "Assembly",
+    "type": "language",
+    "variants": [
+      "ASM",
+      "Assembler",
+      "x86 ASM"
+    ],
+    "ambiguous": [
+      "Assembly"
+    ]
+  },
+  {
+    "name": "Perl",
+    "type": "language",
+    "variants": [
+      "Perl 5"
+    ]
+  },
+  {
+    "name": "Elixir",
+    "type": "language",
+    "variants": [
+      "EX",
+      "EXS"
+    ],
+    "ambiguous": [
+      "EX"
+    ]
+  },
+  {
+    "name": "Haskell",
+    "type": "language",
+    "variants": [
+      "HS",
+      "GHC"
+    ],
+    "ambiguous": [
+      "HS"
+    ]
+  },
+  {
+    "name": "F#",
+    "type": "language",
+    "variants": [
+      "FSharp",
+      "F Sharp"
+    ]
+  },
+  {
+    "name": "Julia",
+    "type": "language",
+    "variants": [
+      "Julialang",
+      "JL"
+    ],
+    "ambiguous": [
+      "Julia",
+      "JL"
+    ]
+  },
+  {
+    "name": "Groovy",
+    "type": "language",
+    "variants": [
+      "Apache Groovy"
+    ],
+    "ambiguous": [
+      "Groovy"
+    ]
+  },
+  {
+    "name": "HTML/CSS",
+    "type": "language",
+    "variants": [
+      "HTML",
+      "HTML5",
+      "CSS",
+      "CSS3",
+      "SCSS",
+      "Sass",
+      "Less"
+    ],
+    "ambiguous": [
+      "Less"
+    ]
+  },
+  {
+    "name": "React",
+    "type": "framework",
+    "variants": [
+      "React.js",
+      "ReactJS",
+      "React JS"
+    ]
+  },
+  {
+    "name": "Angular",
+    "type": "framework",
+    "variants": [
+      "Angular 2+",
+      "Angular.io"
+    ],
+    "note": "Diferente de AngularJS (versão 1.x legada)",
+    "excludes": [
+      "AngularJS",
+      "Angular.js"
+    ]
+  },
+  {
+    "name": "Vue",
+    "type": "framework",
+    "variants": [
+      "Vue.js",
+      "VueJS",
+      "Vue 3"
+    ]
+  },
+  {
+    "name": "Next.js",
+    "type": "framework",
+    "variants": [
+      "NextJS",
+      "Next"
+    ],
+    "ambiguous": [
+      "Next"
+    ]
+  },
+  {
+    "name": "Svelte",
+    "type": "framework",
+    "variants": [
+      "SvelteJS",
+      "SvelteKit"
+    ]
+  },
+  {
+    "name": "Nuxt",
+    "type": "framework",
+    "variants": [
+      "Nuxt.js",
+      "NuxtJS"
+    ]
+  },
+  {
+    "name": "jQuery",
+    "type": "framework",
+    "variants": [
+      "JQuery",
+      "$"
+    ]
+  },
+  {
+    "name": "Solid",
+    "type": "framework",
+    "variants": [
+      "SolidJS",
+      "Solid.js"
+    ],
+    "note": "Princípios SOLID não são o framework; só SolidJS/Solid.js identificam a tecnologia",
+    "excludes": [
+      "SOLID"
+    ]
+  },
+  {
+    "name": "Astro",
+    "type": "framework",
+    "variants": [
+      "Astro.js",
+      "AstroJS"
+    ],
+    "ambiguous": [
+      "Astro"
+    ]
+  },
+  {
+    "name": "Node.js",
+    "type": "framework",
+    "variants": [
+      "Node",
+      "NodeJS"
+    ],
+    "ambiguous": [
+      "Node"
+    ]
+  },
+  {
+    "name": "Express",
+    "type": "framework",
+    "variants": [
+      "Express.js",
+      "ExpressJS"
+    ],
+    "ambiguous": [
+      "Express"
+    ]
+  },
+  {
+    "name": "ASP.NET Core",
+    "type": "framework",
+    "variants": [
+      "ASP.NET",
+      ".NET Core",
+      ".NET",
+      "dotnet"
+    ]
+  },
+  {
+    "name": "Spring",
+    "type": "framework",
+    "variants": [
+      "Spring Boot",
+      "Spring Framework",
+      "Spring MVC"
+    ],
+    "ambiguous": [
+      "Spring"
+    ]
+  },
+  {
+    "name": "Django",
+    "type": "framework",
+    "variants": [
+      "Django REST Framework",
+      "DRF"
+    ]
+  },
+  {
+    "name": "Flask",
+    "type": "framework",
+    "variants": [
+      "Python Flask"
+    ],
+    "ambiguous": [
+      "Flask"
+    ]
+  },
+  {
+    "name": "FastAPI",
+    "type": "framework",
+    "variants": [
+      "Fast API"
+    ]
+  },
+  {
+    "name": "Laravel",
+    "type": "framework",
+    "variants": [
+      "Laravel PHP"
+    ]
+  },
+  {
+    "name": "NestJS",
+    "type": "framework",
+    "variants": [
+      "Nest",
+      "Nest.js"
+    ],
+    "ambiguous": [
+      "Nest"
+    ]
+  },
+  {
+    "name": "Ruby on Rails",
+    "type": "framework",
+    "variants": [
+      "Rails",
+      "RoR"
+    ],
+    "ambiguous": [
+      "Rails"
+    ]
+  },
+  {
+    "name": "Symfony",
+    "type": "framework",
+    "variants": [
+      "Symfony PHP"
+    ]
+  },
+  {
+    "name": "Fastify",
+    "type": "framework",
+    "variants": [
+      "Fastify.js"
+    ]
+  },
+  {
+    "name": "Gin",
+    "type": "framework",
+    "variants": [
+      "Gin Gonic"
+    ],
+    "ambiguous": [
+      "Gin"
+    ]
+  },
+  {
+    "name": "Phoenix",
+    "type": "framework",
+    "variants": [
+      "Phoenix Framework"
+    ],
+    "ambiguous": [
+      "Phoenix"
+    ]
+  },
+  {
+    "name": "Deno",
+    "type": "framework",
+    "variants": [
+      "Deno.js"
+    ]
+  },
+  {
+    "name": "Bun",
+    "type": "framework",
+    "variants": [
+      "Bun.js",
+      "Bun.sh"
+    ],
+    "ambiguous": [
+      "Bun"
+    ]
+  },
+  {
+    "name": "React Native",
+    "type": "framework",
+    "variants": [
+      "RN",
+      "ReactNative"
+    ],
+    "ambiguous": [
+      "RN"
+    ]
+  },
+  {
+    "name": "Flutter",
+    "type": "framework",
+    "variants": [
+      "Flutter SDK"
+    ]
+  },
+  {
+    "name": "SwiftUI",
+    "type": "framework",
+    "variants": [
+      "Swift UI"
+    ]
+  },
+  {
+    "name": "Jetpack Compose",
+    "type": "framework",
+    "variants": [
+      "Compose",
+      "Android Compose"
+    ],
+    "ambiguous": [
+      "Compose"
+    ]
+  },
+  {
+    "name": ".NET MAUI",
+    "type": "framework",
+    "variants": [
+      "MAUI",
+      "Xamarin"
+    ]
+  },
+  {
+    "name": "Ionic",
+    "type": "framework",
+    "variants": [
+      "Ionic Framework",
+      "Capacitor"
+    ],
+    "ambiguous": [
+      "Ionic",
+      "Capacitor"
+    ]
+  },
+  {
+    "name": "Electron",
+    "type": "framework",
+    "variants": [
+      "Electron.js",
+      "ElectronJS"
+    ],
+    "ambiguous": [
+      "Electron"
+    ]
+  },
+  {
+    "name": "NumPy",
+    "type": "framework",
+    "variants": [
+      "np",
+      "Numpy"
+    ],
+    "ambiguous": [
+      "np"
+    ]
+  },
+  {
+    "name": "Pandas",
+    "type": "framework",
+    "variants": [
+      "pd"
+    ],
+    "ambiguous": [
+      "pd"
+    ]
+  },
+  {
+    "name": "PyTorch",
+    "type": "framework",
+    "variants": [
+      "Torch",
+      "Pytorch"
+    ],
+    "ambiguous": [
+      "Torch"
+    ]
+  },
+  {
+    "name": "TensorFlow",
+    "type": "framework",
+    "variants": [
+      "TF",
+      "Tensorflow",
+      "TF2"
+    ],
+    "ambiguous": [
+      "TF"
+    ]
+  },
+  {
+    "name": "scikit-learn",
+    "type": "framework",
+    "variants": [
+      "sklearn",
+      "scikit",
+      "Scikit Learn"
+    ]
+  },
+  {
+    "name": "Keras",
+    "type": "framework",
+    "variants": [
+      "tf.keras"
+    ]
+  },
+  {
+    "name": "Hugging Face Transformers",
+    "type": "framework",
+    "variants": [
+      "HF",
+      "Transformers",
+      "🤗 Transformers"
+    ],
+    "ambiguous": [
+      "Transformers",
+      "HF"
+    ]
+  },
+  {
+    "name": "Apache Spark",
+    "type": "framework",
+    "variants": [
+      "Spark",
+      "PySpark"
+    ],
+    "ambiguous": [
+      "Spark"
+    ]
+  },
+  {
+    "name": "Tailwind CSS",
+    "type": "framework",
+    "variants": [
+      "Tailwind",
+      "TailwindCSS",
+      "TW"
+    ],
+    "ambiguous": [
+      "TW"
+    ]
+  },
+  {
+    "name": "Bootstrap",
+    "type": "framework",
+    "variants": [
+      "BS",
+      "Twitter Bootstrap",
+      "Bootstrap 5"
+    ],
+    "ambiguous": [
+      "BS"
+    ]
+  },
+  {
+    "name": "Delphi",
+    "type": "language",
+    "variants": [
+      "Embarcadero Delphi"
+    ]
+  },
+  {
+    "name": "Pascal",
+    "type": "language",
+    "variants": [
+      "Object Pascal",
+      "Free Pascal"
+    ]
+  },
+  {
+    "name": "COBOL",
+    "type": "language",
+    "variants": []
+  },
+  {
+    "name": "ABAP",
+    "type": "language",
+    "variants": [
+      "SAP ABAP",
+      "ABAP OO"
+    ]
+  },
+  {
+    "name": "Clojure",
+    "type": "language",
+    "variants": []
+  },
+  {
+    "name": "Redux",
+    "type": "framework",
+    "variants": [
+      "Redux Toolkit"
+    ]
+  },
+  {
+    "name": "Hibernate",
+    "type": "framework",
+    "variants": [
+      "Hibernate ORM"
+    ]
+  },
+  {
+    "name": "Struts",
+    "type": "framework",
+    "variants": [
+      "Apache Struts",
+      "Struts 2"
+    ]
+  },
+  {
+    "name": "Quarkus",
+    "type": "framework",
+    "variants": []
+  },
+  {
+    "name": "Entity Framework",
+    "type": "framework",
+    "variants": [
+      "Entity Framework Core",
+      "EF Core",
+      "EF"
+    ],
+    "ambiguous": [
+      "EF"
+    ]
+  },
+  {
+    "name": "Blazor",
+    "type": "framework",
+    "variants": [
+      "Blazor WebAssembly",
+      "Blazor Server"
+    ]
+  },
+  {
+    "name": "CodeIgniter",
+    "type": "framework",
+    "variants": [
+      "Code Igniter"
+    ]
+  },
+  {
+    "name": "CakePHP",
+    "type": "framework",
+    "variants": [
+      "Cake PHP"
+    ]
+  },
+  {
+    "name": "WordPress",
+    "type": "framework",
+    "variants": [
+      "WP"
+    ],
+    "ambiguous": [
+      "WP"
+    ]
+  },
+  {
+    "name": "Magento",
+    "type": "framework",
+    "variants": [
+      "Adobe Commerce"
+    ]
+  }
+]

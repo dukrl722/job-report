@@ -1,35 +1,29 @@
 {
-    "name": "laravel/laravel",
+    "name": "devsquad/job-filter",
+    "description": "Job Filter",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
-        "php": "^8.1",
-        "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "^10.10",
-        "laravel/horizon": "^5.30",
-        "laravel/sanctum": "^3.3",
-        "laravel/tinker": "^2.8",
-        "livewire/livewire": "^3.5",
-        "maatwebsite/excel": "^3.1",
-        "openai-php/client": "^0.10.3"
+        "php": "^8.5",
+        "ext-libxml": "*",
+        "ext-mbstring": "*",
+        "ext-simplexml": "*",
+        "ext-zip": "*"
     },
     "require-dev": {
-        "fakerphp/faker": "^1.9.1",
-        "laradumps/laradumps": "^3.0",
-        "laravel/pint": "^1.0",
-        "laravel/sail": "^1.40",
-        "mockery/mockery": "^1.4.4",
-        "nunomaduro/collision": "^7.0",
-        "phpunit/phpunit": "^10.1",
-        "spatie/laravel-ignition": "^2.0"
+        "deptrac/deptrac": "^4.7",
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "infection/infection": "^0.35.8",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^13.4",
+        "rector/rector": "^2.7",
+        "spaze/phpstan-disallowed-calls": "^4.15"
     },
     "autoload": {
         "psr-4": {
-            "App\\": "app/",
-            "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "JobFilter\\": "src/"
         }
     },
     "autoload-dev": {
@@ -37,35 +31,40 @@
             "Tests\\": "tests/"
         }
     },
-    "scripts": {
-        "post-autoload-dump": [
-            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
-        ],
-        "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
-        ],
-        "post-root-package-install": [
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-        ],
-        "post-create-project-cmd": [
-            "@php artisan key:generate --ansi"
-        ]
-    },
-    "extra": {
-        "laravel": {
-            "dont-discover": []
-        }
-    },
     "config": {
-        "optimize-autoloader": true,
-        "preferred-install": "dist",
         "sort-packages": true,
+        "optimize-autoloader": true,
         "allow-plugins": {
-            "pestphp/pest-plugin": true,
-            "php-http/discovery": true
+            "infection/extension-installer": true,
+            "phpstan/extension-installer": true
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": [
+            "phpunit --coverage-clover=var/coverage/clover.xml --coverage-text",
+            "php bin/coverage-check.php var/coverage/clover.xml 80"
+        ],
+        "infection": "infection --threads=max --show-mutations",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "arch": "deptrac analyse --no-progress",
+        "cs:check": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "rector:check": "rector process --dry-run",
+        "rector:fix": "rector process",
+        "qa": [
+            "@composer validate --strict",
+            "@composer audit",
+            "@cs:check",
+            "@stan",
+            "@rector:check",
+            "@arch",
+            "@test"
+        ]
+    },
+    "bin": [
+        "bin/job-filter"
+    ]
 }

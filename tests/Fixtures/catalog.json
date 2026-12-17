@@ -1,0 +1,4 @@
+[
+  { "name": "Angular", "type": "framework", "variants": ["Angular 2+"], "note": "Diferente de AngularJS", "excludes": ["AngularJS"] },
+  { "name": "Go", "type": "language", "variants": ["Golang"], "ambiguous": ["Go"] }
+]

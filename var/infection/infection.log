@@ -1,0 +1,338 @@
+Note: Pass `--log-verbosity=all` to log information about killed and errored mutants.
+Note: Pass `--debug` to log test-framework output.
+
+Escaped mutants:
+================
+
+1) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:41    [M] TrueValue [ID] 065cca90e34332659d61b5ef5ecad854
+
+@@ @@
+
+         foreach ($catalog->technologies as $technology) {
+             foreach ($technology->excludes as $exclusion) {
+-                $alternatives[] = $this->alternative($exclusion, self::EXCLUSION, exclusion: true);
++                $alternatives[] = $this->alternative($exclusion, self::EXCLUSION, exclusion: false);
+             }
+
+             foreach ($technology->terms() as $term) {
+
+
+2) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:45    [M] FalseValue [ID] ca783551f40fd1a60020309003bf3bad
+
+@@ @@
+             }
+
+             foreach ($technology->terms() as $term) {
+-                $alternatives[] = $this->alternative($term, (string) count($terms), exclusion: false);
++                $alternatives[] = $this->alternative($term, (string) count($terms), exclusion: true);
+                 $terms[] = [$technology, $term];
+             }
+         }
+
+
+3) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:54    [M] UnwrapArrayFilter [ID] 02bba6e74e59bd344e0a9f7914ccf8fe
+
+@@ @@
+
+         $long = $this->join(array_filter($alternatives, static fn(array $a): bool => $a['kind'] === 'long'));
+         $short = $this->join(array_filter($alternatives, static fn(array $a): bool => $a['kind'] === 'short'));
+-        $letters = $this->join(array_filter($alternatives, static fn(array $a): bool => $a['kind'] === 'letter'));
++        $letters = $this->join($alternatives);
+
+         $words = '(?i:(?:' . $long . ')' . self::JS_SUFFIX . self::VERSION_SUFFIX . ')'
+             . ($short === '' ? '' : '|' . $short);
+
+
+4) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:56    [M] Concat [ID] 2a63b1cc54a75cc89802714db55ed68d
+
+@@ @@
+         $short = $this->join(array_filter($alternatives, static fn(array $a): bool => $a['kind'] === 'short'));
+         $letters = $this->join(array_filter($alternatives, static fn(array $a): bool => $a['kind'] === 'letter'));
+
+-        $words = '(?i:(?:' . $long . ')' . self::JS_SUFFIX . self::VERSION_SUFFIX . ')'
++        $words = '(?i:(?:' . $long . self::JS_SUFFIX . ')' . self::VERSION_SUFFIX . ')'
+             . ($short === '' ? '' : '|' . $short);
+
+         $this->terms = $terms;
+
+
+5) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:56    [M] Concat [ID] 1bb164f34ff5013ee40866bea07e8a5d
+
+@@ @@
+         $short = $this->join(array_filter($alternatives, static fn(array $a): bool => $a['kind'] === 'short'));
+         $letters = $this->join(array_filter($alternatives, static fn(array $a): bool => $a['kind'] === 'letter'));
+
+-        $words = '(?i:(?:' . $long . ')' . self::JS_SUFFIX . self::VERSION_SUFFIX . ')'
++        $words = '(?i:(?:' . $long . ')' . self::JS_SUFFIX . ')' . self::VERSION_SUFFIX
+             . ($short === '' ? '' : '|' . $short);
+
+         $this->terms = $terms;
+
+
+6) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:60    [M] Concat [ID] 0c189dd71562b2b4fe7d567b60e97c79
+
+@@ @@
+             . ($short === '' ? '' : '|' . $short);
+
+         $this->terms = $terms;
+-        $this->regex = '/' . self::BEFORE . '(?:' . $words . ')' . self::AFTER
++        $this->regex = '/' . '(?:' . self::BEFORE . $words . ')' . self::AFTER
+             . ($letters === '' ? '' : '|' . self::LETTER_BEFORE . '(?:' . $letters . ')' . self::LETTER_AFTER)
+             . '/u';
+     }
+
+
+7) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:61    [M] Concat [ID] c053a8945548b3438929222ac304eb42
+
+@@ @@
+
+         $this->terms = $terms;
+         $this->regex = '/' . self::BEFORE . '(?:' . $words . ')' . self::AFTER
+-            . ($letters === '' ? '' : '|' . self::LETTER_BEFORE . '(?:' . $letters . ')' . self::LETTER_AFTER)
++            . ($letters === '' ? '' : '|' . '(?:' . self::LETTER_BEFORE . $letters . ')' . self::LETTER_AFTER)
+             . '/u';
+     }
+
+
+8) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:88    [M] CastInt [ID] 624e3d22588c242a4d0d535414ae1ce1
+
+@@ @@
+                 continue;
+             }
+
+-            [$technology, $term] = $this->terms[(int) $mark];
++            [$technology, $term] = $this->terms[$mark];
+             $candidate = new TechnologyMatch($technology, $this->confidence($technology, $term, $occurrence[0]), $occurrence[0]);
+             $current = $found[$technology->name] ?? null;
+
+
+9) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:129    [M] MBString [ID] 681f77e981a6785f3c8f2b19a829a3b5
+
+@@ @@
+
+     private function hasSuffix(string $matched, string $term): bool
+     {
+-        return mb_strtolower($matched) !== mb_strtolower($term);
++        return strtolower($matched) !== mb_strtolower($term);
+     }
+
+     /**
+
+
+10) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:129    [M] MBString [ID] 1a3c24128f430bc99f9b7bc4f510850d
+
+@@ @@
+
+     private function hasSuffix(string $matched, string $term): bool
+     {
+-        return mb_strtolower($matched) !== mb_strtolower($term);
++        return mb_strtolower($matched) !== strtolower($term);
+     }
+
+     /**
+
+
+11) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:151    [M] PregMatchRemoveFlags [ID] 55ddb3ef55554ab2b80921efeb43f82b
+
+@@ @@
+             'pattern' => $this->body($term) . '(*MARK:' . $mark . ')',
+             'kind' => match (true) {
+                 $length > self::SHORT_TERM_MAX_LENGTH => 'long',
+-                preg_match('/^\p{L}$/u', $term) === 1 => 'letter',
++                preg_match('/^\p{L}$/', $term) === 1 => 'letter',
+                 default => 'short',
+             },
+             'priority' => [$length, mb_strlen($term), $exclusion ? 1 : 0],
+
+
+12) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:154    [M] MBString [ID] fee2af4313132dfa00a090136015d340
+
+@@ @@
+                 preg_match('/^\p{L}$/u', $term) === 1 => 'letter',
+                 default => 'short',
+             },
+-            'priority' => [$length, mb_strlen($term), $exclusion ? 1 : 0],
++            'priority' => [$length, strlen($term), $exclusion ? 1 : 0],
+         ];
+     }
+
+
+13) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:154    [M] DecrementInteger [ID] f02f24f0c2284987ef8e157b6351c1af
+
+@@ @@
+                 preg_match('/^\p{L}$/u', $term) === 1 => 'letter',
+                 default => 'short',
+             },
+-            'priority' => [$length, mb_strlen($term), $exclusion ? 1 : 0],
++            'priority' => [$length, mb_strlen($term), $exclusion ? 0 : 0],
+         ];
+     }
+
+
+14) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:154    [M] DecrementInteger [ID] d20260eefa4e0c86946efb74e698c22a
+
+@@ @@
+                 preg_match('/^\p{L}$/u', $term) === 1 => 'letter',
+                 default => 'short',
+             },
+-            'priority' => [$length, mb_strlen($term), $exclusion ? 1 : 0],
++            'priority' => [$length, mb_strlen($term), $exclusion ? 1 : -1],
+         ];
+     }
+
+
+15) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:154    [M] IncrementInteger [ID] d1f7a7d774d03c9384e125aec379dc4b
+
+@@ @@
+                 preg_match('/^\p{L}$/u', $term) === 1 => 'letter',
+                 default => 'short',
+             },
+-            'priority' => [$length, mb_strlen($term), $exclusion ? 1 : 0],
++            'priority' => [$length, mb_strlen($term), $exclusion ? 2 : 0],
+         ];
+     }
+
+
+16) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:154    [M] ArrayItemRemoval [ID] 88afc5277e2764b83177957a6382053b
+
+@@ @@
+                 preg_match('/^\p{L}$/u', $term) === 1 => 'letter',
+                 default => 'short',
+             },
+-            'priority' => [$length, mb_strlen($term), $exclusion ? 1 : 0],
++            'priority' => [mb_strlen($term), $exclusion ? 1 : 0],
+         ];
+     }
+
+
+17) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:154    [M] IncrementInteger [ID] a3122388b8defa929f163145f39bcc99
+
+@@ @@
+                 preg_match('/^\p{L}$/u', $term) === 1 => 'letter',
+                 default => 'short',
+             },
+-            'priority' => [$length, mb_strlen($term), $exclusion ? 1 : 0],
++            'priority' => [$length, mb_strlen($term), $exclusion ? 1 : 1],
+         ];
+     }
+
+
+18) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:163    [M] MBString [ID] 7354ba6d2d14f3078b4040af2dee6fa3
+
+@@ @@
+         $body = '';
+         $previous = '';
+
+-        foreach (mb_str_split($term) as $char) {
++        foreach (str_split($term) as $char) {
+             if (preg_match('/[\s.\-_]/u', $char) === 1) {
+                 $body .= match (true) {
+                     $body === '' => preg_quote($char, '/'),
+
+
+19) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:164    [M] PregMatchRemoveFlags [ID] f38b3f8422373ca710014fe8b53cef11
+
+@@ @@
+         $previous = '';
+
+         foreach (mb_str_split($term) as $char) {
+-            if (preg_match('/[\s.\-_]/u', $char) === 1) {
++            if (preg_match('/[\s.\-_]/', $char) === 1) {
+                 $body .= match (true) {
+                     $body === '' => preg_quote($char, '/'),
+                     str_ends_with($body, self::SEPARATOR) => '',
+
+
+20) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:165    [M] MatchArmRemoval [ID] ccc8ec18ecf9bf973a7aa0643d2ca763
+
+@@ @@
+             if (preg_match('/[\s.\-_]/u', $char) === 1) {
+                 $body .= match (true) {
+                     $body === '' => preg_quote($char, '/'),
+-                    str_ends_with($body, self::SEPARATOR) => '',
+                     default => self::SEPARATOR,
+                 };
+             } else {
+
+
+21) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:171    [M] PregMatchRemoveFlags [ID] 2b187e125ccccc658b8b6a22891f27ca
+
+@@ @@
+                     default => self::SEPARATOR,
+                 };
+             } else {
+-                if (preg_match('/\p{Ll}/u', $previous) === 1 && preg_match('/\p{Lu}/u', $char) === 1) {
++                if (preg_match('/\p{Ll}/', $previous) === 1 && preg_match('/\p{Lu}/u', $char) === 1) {
+                     $body .= self::CASE_SEPARATOR;
+                 }
+
+
+22) /app/src/Domain/Technology/CatalogTechnologyExtractor.php:171    [M] PregMatchRemoveFlags [ID] 4bc5821e40468cc98a6c5dc75a2a7a2c
+
+@@ @@
+                     default => self::SEPARATOR,
+                 };
+             } else {
+-                if (preg_match('/\p{Ll}/u', $previous) === 1 && preg_match('/\p{Lu}/u', $char) === 1) {
++                if (preg_match('/\p{Ll}/u', $previous) === 1 && preg_match('/\p{Lu}/', $char) === 1) {
+                     $body .= self::CASE_SEPARATOR;
+                 }
+
+
+23) /app/src/Domain/Technology/Confidence.php:22    [M] IncrementInteger [ID] cf326f7d884b083e8d9c3aaf4a49fcbb
+
+@@ @@
+     private function rank(): int
+     {
+         return match ($this) {
+-            self::High => 3,
++            self::High => 4,
+             self::Medium => 2,
+             self::Low => 1,
+         };
+
+
+24) /app/src/Domain/Technology/Confidence.php:24    [M] DecrementInteger [ID] 985622224a6b04cd94c62876075e3f51
+
+@@ @@
+         return match ($this) {
+             self::High => 3,
+             self::Medium => 2,
+-            self::Low => 1,
++            self::Low => 0,
+         };
+     }
+ }
+
+
+25) /app/src/Domain/Technology/Technology.php:84    [M] PregMatchRemoveFlags [ID] 9da842cdd4fcb3d51b8484be4e84d233
+
+@@ @@
+
+     private function hasAlphanumeric(string $value): bool
+     {
+-        return preg_match('/[\p{L}\p{N}]/u', $value) === 1;
++        return preg_match('/[\p{L}\p{N}]/', $value) === 1;
+     }
+
+     /**
+
+
+26) /app/src/Domain/Technology/TechnologyCatalog.php:24    [M] MBString [ID] 2308dbf1715d43002c9b98bdef734cfb
+
+@@ @@
+
+         foreach ($this->technologies as $technology) {
+             foreach ($technology->terms() as $term) {
+-                $key = mb_strtolower($term);
++                $key = strtolower($term);
+
+                 if (isset($owners[$key])) {
+                     throw InvalidCatalog::duplicatedTerm($term, $technology->name, $owners[$key]);
+
+
+Timed Out mutants:
+==================
+
+Skipped mutants:
+================
